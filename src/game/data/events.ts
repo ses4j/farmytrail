@@ -3,20 +3,18 @@ import type { GameEvent, EventId } from '../types';
 export const EVENTS: Record<EventId, GameEvent> = {
   drought: {
     id: 'drought',
-    name: 'Drought Week',
+    name: 'Drought',
     severity: 'major',
     category: 'disaster',
     description:
-      'A stubborn high-pressure system parks over the region. Rain skips you again. The dirt cracks underfoot and the well-pump runs longer every day.',
+      'A big dome of high-pressure air parks over the region and pushes rain clouds away. The ground gets dry and the well-pump runs longer every day.',
     sphereExplanation: {
       atmosphere:
-        'A blocking high-pressure ridge keeps storm tracks far to the north. No clouds means more sunlight heats the surface, which reinforces the dome.',
-      hydrosphere:
-        'Soil moisture and shallow groundwater drop. Streams shrink. The water table you rely on for irrigation falls.',
+        'High-pressure air blocks storms. With no clouds, the sun bakes the ground harder.',
+      hydrosphere: 'Soil dries out. Streams and wells run low.',
       biosphere:
-        'Crops wilt and slow their growth. Beneficial insects struggle; opportunistic pests do not. Pasture grass goes dormant.',
-      geosphere:
-        'Topsoil dries to powder. Cracks open. Without root and moisture binding, wind starts to peel away the most fertile layer.',
+        'Plants wilt and grow slowly. Helpful bugs disappear; pests stick around.',
+      geosphere: 'Dry topsoil cracks. Wind starts to blow the most fertile layer away.',
     },
     spheresAffected: ['atmosphere', 'hydrosphere', 'biosphere', 'geosphere'],
     effects: [
@@ -28,20 +26,19 @@ export const EVENTS: Record<EventId, GameEvent> = {
 
   flood: {
     id: 'flood',
-    name: 'Flood After Heavy Rain',
+    name: 'Flood',
     severity: 'major',
     category: 'disaster',
     description:
-      'A stalled front dumps days of rain on already-saturated ground. Ditches overflow, low spots become ponds, and the topsoil pours into the creek.',
+      'Days of heavy rain. Low fields turn into ponds and topsoil washes into the creek.',
     sphereExplanation: {
-      atmosphere:
-        'A slow-moving front parks overhead and wrings out moisture from a warm, humid air mass.',
+      atmosphere: 'A slow-moving rainstorm gets stuck overhead and dumps water for days.',
       hydrosphere:
-        'Drainage overwhelms creeks. Standing water suffocates roots and washes fertilizer downstream toward larger watersheds.',
+        'There is more water than the ground or streams can hold. Standing water sits on fields.',
       biosphere:
-        'Roots drown without oxygen. Fungal pathogens thrive in saturated soil. Earthworms surface and die on hot pavement.',
+        'Roots drown — they cannot breathe in waterlogged soil. Disease and fungus spread fast.',
       geosphere:
-        'Sheet erosion strips topsoil off bare fields. Years of nutrient build-up leave with the runoff in a single weekend.',
+        'Running water sheets across bare fields and carries off years of built-up topsoil.',
     },
     spheresAffected: ['atmosphere', 'hydrosphere', 'biosphere', 'geosphere'],
     effects: [
@@ -57,16 +54,15 @@ export const EVENTS: Record<EventId, GameEvent> = {
     severity: 'minor',
     category: 'disaster',
     description:
-      'Warm nights and lush growth give insects exactly what they want. They find your field and bring friends.',
+      'Warm weather lets bugs multiply faster than birds and helpful insects can catch them.',
     sphereExplanation: {
-      atmosphere:
-        'Warmer-than-normal nights let insect populations cycle through more generations than the historical average.',
+      atmosphere: 'Warmer-than-normal weather speeds up insect breeding cycles.',
       biosphere:
-        'Pest numbers explode while their natural predators — birds, beneficial insects — lag behind. Crop damage compounds.',
+        'Pest numbers explode. Birds and helpful bugs cannot keep up. Crop damage compounds.',
       hydrosphere:
-        'If you spray, pesticide residue runs off into streams and contaminates aquatic life downstream.',
+        'Pesticides used to fight back wash into streams and harm fish.',
       geosphere:
-        'Pesticide molecules bind to clay particles in the soil and persist long after the insects are gone.',
+        'Pesticide chemicals stick to soil clay and stay there long after the bugs are gone.',
     },
     spheresAffected: ['biosphere', 'atmosphere', 'hydrosphere', 'geosphere'],
     effects: [
@@ -78,20 +74,17 @@ export const EVENTS: Record<EventId, GameEvent> = {
 
   bumper_harvest: {
     id: 'bumper_harvest',
-    name: 'Bumper Harvest Conditions',
+    name: 'Bumper Harvest',
     severity: 'minor',
     category: 'bonus',
     description:
-      'Everything lines up. The right rain at the right time, mild nights, and the bees show up by the thousands. Your fields are heavy.',
+      'Everything went right. Good rain, good sun, and bees by the thousand. Your fields are heavy.',
     sphereExplanation: {
-      atmosphere:
-        'Mild temperatures and adequate sunlight keep photosynthesis humming without heat-stress.',
+      atmosphere: 'Mild temperatures and plenty of sunshine — perfect for photosynthesis.',
       hydrosphere:
-        'Rain comes in well-spaced, gentle storms — enough soaking, not too much runoff.',
-      biosphere:
-        'Pollinators are abundant and pest pressure is low; beneficial insects keep aphids and worms in check.',
-      geosphere:
-        'Soil microbes flourish in moist warm conditions, releasing nutrients steadily into the root zone.',
+        'Rain came at the right times — enough to soak in, not enough to wash away.',
+      biosphere: 'Bees and pollinators were everywhere. Pests stayed low.',
+      geosphere: 'Healthy soil microbes released nutrients steadily.',
     },
     spheresAffected: ['biosphere', 'atmosphere', 'hydrosphere', 'geosphere'],
     effects: [
@@ -103,20 +96,18 @@ export const EVENTS: Record<EventId, GameEvent> = {
 
   hurricane: {
     id: 'hurricane',
-    name: 'Hurricane Strike',
+    name: 'Hurricane',
     severity: 'major',
     category: 'disaster',
     description:
-      'A late-summer hurricane pushes inland. Wind shreds standing crops, rain floods low ground, and the power is out for days.',
+      'A hurricane pushes inland. Wind shreds crops, rain floods low ground, and the power is out for days.',
     sphereExplanation: {
       atmosphere:
-        'Warm ocean water fuels a tropical cyclone that holds together far inland, delivering hurricane-force wind and torrential rain.',
+        'Warm ocean water fuels a giant spinning storm that stays strong far inland.',
       hydrosphere:
-        'Storm surge and freshwater flooding inundate fields. Salt intrusion in some areas. Wells contaminated by runoff.',
-      biosphere:
-        'Tree crops snap. Ground crops shred. Wildlife displaced from forests scatter into farmland.',
-      geosphere:
-        'Massive sheet erosion. Heavy rains gully out hillsides and bury low fields in transported soil.',
+        'Storm surge and heavy rain flood fields. Wells get contaminated by runoff.',
+      biosphere: 'Tree crops snap. Ground crops shred. Wildlife scatter from the forest.',
+      geosphere: 'Heavy rain digs gullies into hillsides and dumps mud onto low fields.',
     },
     spheresAffected: ['atmosphere', 'hydrosphere', 'biosphere', 'geosphere'],
     validLocations: ['georgia'],
@@ -135,16 +126,16 @@ export const EVENTS: Record<EventId, GameEvent> = {
     severity: 'major',
     category: 'disaster',
     description:
-      'A polar vortex dives south. Twenty inches of snow, then a hard freeze. The greenhouse heater struggles and the winter wheat is buried.',
+      'Arctic air slams in and heavy snow buries everything in its path.',
     sphereExplanation: {
       atmosphere:
-        'A buckle in the jet stream lets arctic air spill far south, colliding with Gulf moisture to produce heavy snow.',
+        'The polar vortex weakens and arctic air spills south, meeting warm Gulf air and dropping heavy snow.',
       hydrosphere:
-        'Water is locked up as snow and ice; nothing infiltrates until spring melt. Stock tanks freeze solid.',
+        'Water is locked up as ice. Stock tanks freeze. Nothing soaks in until the spring melt.',
       biosphere:
-        'Winter wheat with poor snow cover gets cold-burnt. Livestock burn extra calories just to stay warm.',
+        'Winter wheat with thin snow cover gets cold-burned. Livestock burn extra calories just to stay warm.',
       geosphere:
-        'Frost heaving fractures the upper soil. Spring melt will erode it if cover crops are not in place.',
+        'Frozen ground cracks. The spring melt will wash that soil away if it is not covered.',
     },
     spheresAffected: ['atmosphere', 'hydrosphere', 'biosphere'],
     validLocations: ['iowa'],
@@ -162,16 +153,15 @@ export const EVENTS: Record<EventId, GameEvent> = {
     severity: 'minor',
     category: 'disaster',
     description:
-      'Smoke from distant wildfires settles in the valley. The sun is orange at noon. Outdoor work is rough and the crops photosynthesize less.',
+      'Smoke from distant wildfires settles over the valley. The sun looks orange and the air is hard to breathe.',
     sphereExplanation: {
       atmosphere:
-        'Soot and aerosols scatter sunlight, dropping the energy reaching plant leaves and degrading air quality dangerously.',
+        'Thick smoke dims the sunlight and raises ground-level ozone. Air quality drops.',
       biosphere:
-        'Reduced photosynthesis slows crop growth. Pollinators stay in their hives. Workers cope with respiratory stress.',
-      hydrosphere:
-        'Ash settles into surface water. Some of it ends up in your irrigation pond.',
+        'Less light means slower crop growth. Pollinators stay in their hives. People cough.',
+      hydrosphere: 'Ash drifts onto ponds and into irrigation water.',
       geosphere:
-        'Ash deposition raises soil pH and adds minor nutrients, but mostly the impact is the smoke itself.',
+        'A little ash adds a little soil nutrient, but the smoke is the bigger problem.',
     },
     spheresAffected: ['atmosphere', 'biosphere'],
     validLocations: ['california'],
@@ -184,20 +174,18 @@ export const EVENTS: Record<EventId, GameEvent> = {
 
   aquifer_drawdown: {
     id: 'aquifer_drawdown',
-    name: 'Aquifer Drawdown Notice',
+    name: 'Aquifer Drawdown',
     severity: 'minor',
     category: 'disaster',
     description:
-      'The water district sends a letter: groundwater levels are falling faster than they can recharge. Pumping costs climb and limits are coming.',
+      'Groundwater is being pumped faster than nature can refill it. Pumping costs climb and limits are coming.',
     sphereExplanation: {
-      atmosphere:
-        'Multi-year low precipitation reduces the recharge that would refill the aquifer naturally.',
+      atmosphere: 'Years of low rain mean less water soaks down to refill the aquifer.',
       hydrosphere:
-        'Groundwater that took centuries to accumulate is being withdrawn in decades. Wells must be drilled deeper each year.',
-      biosphere:
-        'Native plants and riparian ecosystems that depend on shallow groundwater are stressed or dying.',
+        "Groundwater that took centuries to build up is being drained in decades. Wells must be drilled deeper every year.",
+      biosphere: 'Native plants and small streams that depend on shallow groundwater dry up.',
       geosphere:
-        'Land surface subsides as the aquifer empties. The ground itself sinks measurably in heavily-pumped areas.',
+        'The ground itself sinks as the water below is pumped away — sometimes by several feet.',
     },
     spheresAffected: ['hydrosphere', 'geosphere'],
     validLocations: ['california'],
@@ -209,20 +197,20 @@ export const EVENTS: Record<EventId, GameEvent> = {
 
   soil_erosion: {
     id: 'soil_erosion',
-    name: 'Soil Erosion Event',
+    name: 'Soil Erosion',
     severity: 'minor',
     category: 'disaster',
     description:
-      'Bare ground after tillage plus a couple windy weeks: the topsoil is rolling toward the road ditch. Years of organic matter, lost.',
+      'Bare ground after tillage plus a couple of windy weeks. Topsoil is rolling toward the road ditch.',
     sphereExplanation: {
       atmosphere:
-        'Strong wind across exposed fields lifts the lightest, most-nutrient-rich soil particles into the air.',
+        'Wind sweeps across bare fields and lifts the lightest, richest soil particles into the air.',
       geosphere:
-        'The plowed topsoil layer thins. What is lost took centuries to build from weathered rock and decomposed plants.',
+        'The topsoil layer thins. What is lost took centuries to build and does not come back.',
       hydrosphere:
-        'When the next rain comes, the remaining particles wash into streams, clouding water and burying gravel-bed habitat.',
+        'When rain comes, more soil washes into streams, muddying the water and burying fish habitat.',
       biosphere:
-        'Soil microbes, fungi, and earthworms living in the topsoil are stripped away with it. Future fertility drops.',
+        'Worms, fungi, and microbes that lived in the topsoil get carried off with it.',
     },
     spheresAffected: ['geosphere', 'atmosphere', 'hydrosphere', 'biosphere'],
     effects: [
@@ -237,16 +225,16 @@ export const EVENTS: Record<EventId, GameEvent> = {
     severity: 'minor',
     category: 'disaster',
     description:
-      'A heavy rain right after fertilizer application: most of the nitrogen is now on its way to the river instead of your crop.',
+      'Heavy rain right after fertilizing. Most of the nitrogen is now on its way to the river instead of your crop.',
     sphereExplanation: {
       atmosphere:
-        'Some nitrogen volatilizes as nitrous oxide — a potent greenhouse gas about 300× as warming as CO₂.',
+        'Some nitrogen escapes as nitrous oxide — a greenhouse gas about 270× as strong as CO₂.',
       hydrosphere:
-        'Dissolved nitrate runs off fields and feeds algal blooms downstream — a major contributor to dead zones like the Gulf hypoxic zone.',
+        "Dissolved nitrogen flows into streams and feeds runaway algae blooms — the cause of 'dead zones' like the one in the Gulf of Mexico.",
       biosphere:
-        'Algal blooms suffocate fish; downstream ecosystems collapse. Your own crop, which the fertilizer was for, sees little of it.',
+        'Those algae blooms suffocate fish and other water life. Your crop barely got any of the fertilizer.',
       geosphere:
-        'Nitrogen acidifies soils over time and disrupts the natural microbial balance that cycles nutrients.',
+        'Extra nitrogen acidifies the soil over time and disrupts the natural microbe balance.',
     },
     spheresAffected: ['hydrosphere', 'biosphere', 'atmosphere', 'geosphere'],
     effects: [
@@ -261,13 +249,12 @@ export const EVENTS: Record<EventId, GameEvent> = {
     name: 'Quiet, Mild Week',
     severity: 'minor',
     category: 'normal',
-    description:
-      'Nothing dramatic. Steady weather, steady work. Your fields had a good week.',
+    description: 'Steady weather, steady work. Your fields had a good week.',
     sphereExplanation: {
-      atmosphere: 'Stable mid-latitude pattern; comfortable temperatures.',
-      hydrosphere: 'Normal precipitation; soil moisture in a healthy range.',
-      biosphere: 'Crops growing on schedule; no significant pest pressure.',
-      geosphere: 'Root growth slowly improves soil structure.',
+      atmosphere: 'Comfortable temperatures and normal weather.',
+      hydrosphere: 'Just enough rain. Soil moisture stays in a healthy range.',
+      biosphere: 'Crops are growing on schedule. No major pest pressure.',
+      geosphere: 'Roots slowly improve the soil structure as they grow.',
     },
     spheresAffected: ['biosphere'],
     effects: [{ kind: 'soil_health_gain', amount: 1 }],
