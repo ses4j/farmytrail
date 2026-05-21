@@ -1,0 +1,76 @@
+:root {
+  --bg: #f4ecd8;
+  --bg-panel: #fff8e8;
+  --bg-card: #fffbef;
+  --ink: #2b2a26;
+  --ink-soft: #5d5a4e;
+  --accent: #6b8e3c;
+  --accent-dark: #4f6b2a;
+  --warn: #b3601f;
+  --bad: #a23030;
+  --good: #2f7a3a;
+  --border: #c7b990;
+  --border-soft: #e3d8b0;
+  --shadow: 0 2px 6px rgba(60, 50, 20, 0.15);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Georgia', 'Iowan Old Style', 'Palatino Linotype', serif;
+  background: var(--bg);
+  color: var(--ink);
+  line-height: 1.45;
+  font-size: 15px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 0.5em 0;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+h1 {
+  font-size: 1.6em;
+}
+h2 {
+  font-size: 1.25em;
+}
+h3 {
+  font-size: 1.05em;
+}
+h4 {
+  font-size: 0.95em;
+  color: var(--ink-soft);
+}
+
+p {
+  margin: 0 0 0.75em 0;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+a {
+  color: var(--accent-dark);
+}
